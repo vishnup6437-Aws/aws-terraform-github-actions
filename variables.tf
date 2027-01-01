@@ -36,5 +36,5 @@ variable "instance_type" {
 variable "ami_id" {
   description = "Custom AMI ID or null to use Amazon Linux 2023"
   type        = string
-  default     = null
+  default     = "ami-095ce49368f12e811"
 }
