@@ -60,7 +60,7 @@ jobs:
           echo "Commit $GITHUB_SHA" > review.txt
           terraform show -json tfplan | jq -r '
             .resource_changes[]? | select(.change.actions != ["no-op"]) |
-            [.address, (.change.actions | join(" -> "))] | @tsv
+                        [.address, (.change.actions | join(" -> ")), (.action_reason // "-")] | @tsv
           ' >> review.txt
           grep -E "^(Plan:|No changes\.|Changes to Outputs:)" "$RUNNER_TEMP/plan.log" >> review.txt || true
           cat review.txt
